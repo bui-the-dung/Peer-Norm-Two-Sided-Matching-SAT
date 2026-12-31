@@ -1,0 +1,22 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD",
+  "cpu_count": 12,
+  "ram_gb": 31.15,
+  "python": "3.13.15",
+  "executable": "D:\\Python\\python.exe",
+  "clingo_available": true,
+  "clingo_version": "5.8.3",
+  "packages": {
+    "pysat": "1.9.dev27",
+    "pindakaas": "installed",
+    "scipy": "1.18.1",
+    "ortools": "9.15.6755",
+    "clingo": "5.8.3",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "timestamp": "2026-12-31T19:45:45"
+}

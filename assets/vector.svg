@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="PN-TSM Weighted Partial MaxSAT Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#111111" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#555555" />
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #111111; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #444444; }
+      .col-frame { fill: #FFFFFF; stroke: #111111; stroke-width: 1.4; }
+      .col-hdr { fill: #111111; }
+      .col-hdr-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; fill: #FFFFFF; }
+      .card { fill: #F9F9F9; stroke: #222222; stroke-width: 1.1; }
+      .card-alt { fill: #F1F1F1; stroke: #111111; stroke-width: 1.15; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #111111; }
+      .mono { font-family: "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace; font-size: 9.7px; fill: #222222; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; fill: #333333; }
+      .ver-frame { fill: #FAFAFA; stroke: #111111; stroke-width: 1.5; stroke-dasharray: 6 3; }
+      .ver-hdr { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.35px; fill: #111111; }
+      .edge-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 600; fill: #444444; }
+      .wire { fill: none; stroke: #111111; stroke-width: 1.4; }
+      .wire-dashed { fill: none; stroke: #555555; stroke-width: 1.25; stroke-dasharray: 4 3; }
+    </style>
+  </defs>
+
+  
+  <rect class="bg" x="0.75" y="0.75" width="1118.5" height="618.5" rx="6" stroke="#D0D0D0" stroke-width="1.5" />
+
+  
+  <text class="title" x="560" y="34" text-anchor="middle">PN-TSM: Weighted Partial MaxSAT Encoding &amp; Verification Architecture</text>
+  <text class="subtitle" x="560" y="54" text-anchor="middle">Peer-Norm Constrained Two-Tier τ-Margin Stable Matching  |  Exact Integer Arithmetic (Q = 10⁴)  |  Single-Thread Reproducible Pipeline</text>
+  <line x1="24" y1="68" x2="1096" y2="68" stroke="#111111" stroke-width="1.2" />
+
+  
+  <rect class="col-frame" x="24" y="84" width="212" height="372" rx="4" />
+  <rect class="col-hdr" x="24" y="84" width="212" height="27" rx="4" />
+  <rect class="col-hdr" x="24" y="102" width="212" height="9" />
+  <text class="col-hdr-txt" x="130" y="101.5" text-anchor="middle">1. INPUT &amp; QUANTIZATION</text>
+
+  <rect class="card" x="36" y="124" width="188" height="82" rx="3" />
+  <text class="card-title" x="45" y="142">Exact Integer Instance I</text>
+  <text class="mono" x="45" y="159">M, W, E ⊆ M × W</text>
+  <text class="mono" x="45" y="175">U_M, U_W, θ_M, θ_W ∈ Z</text>
+  <text class="body" x="45" y="193">Fixed-point Q = 10⁴ (A1, A2)</text>
+
+  <rect class="card" x="36" y="218" width="188" height="82" rx="3" />
+  <text class="card-title" x="45" y="236">Benchmark Data Sources</text>
+  <text class="body" x="45" y="253">• Anti-Inverse-Crime Synthetic</text>
+  <text class="body" x="45" y="269">• Columbia Speed Dating</text>
+  <text class="mono" x="53" y="285">(OpenML 40536, 20 Waves)</text>
+
+  <rect class="card-alt" x="36" y="312" width="188" height="132" rx="3" />
+  <text class="card-title" x="45" y="330">Regularization &amp; Guard</text>
+  <text class="body" x="45" y="347">• Empirical-Bayes Shrinkage</text>
+  <text class="mono" x="45" y="365">τ_soft = ⌊α_soft · σ_i⌋</text>
+  <text class="mono" x="45" y="381">τ_hard = ⌊α_hard · σ_i⌋</text>
+  <text class="body" x="45" y="401">• Outside-Option Guard:</text>
+  <text class="mono" x="45" y="418">E^(τ-blk): U − θ &gt; τ</text>
+  <text class="body" x="45" y="434">(Strict filter for singles)</text>
+
+  
+  <rect class="col-frame" x="266" y="84" width="320" height="372" rx="4" />
+  <rect class="col-hdr" x="266" y="84" width="320" height="27" rx="4" />
+  <rect class="col-hdr" x="266" y="102" width="320" height="9" />
+  <text class="col-hdr-txt" x="426" y="101.5" text-anchor="middle">2. PN-TSM WCNF ENCODER — O(|E|)</text>
+
+  <rect class="card" x="278" y="124" width="296" height="68" rx="3" />
+  <text class="card-title" x="288" y="141">F1: Linear Prefix-Order + Free AMO</text>
+  <text class="mono" x="288" y="158">p(m,j) ≡ ∨_{t=1..j} x(m,w_t)  [0 CardEnc]</text>
+  <text class="body" x="288" y="176">2|E| − |M+| − |W+| aux vars; 4(d−1) clauses/agent</text>
+
+  <rect class="card" x="278" y="202" width="296" height="74" rx="3" />
+  <text class="card-title" x="288" y="219">F2: Guarded Two-Tier τ-Margin Stability</text>
+  <text class="mono" x="288" y="236">Hard: (Λ(e) ∨ p(m,k*) ∨ q(w,l*))  ∀e ∈ E^(τh-blk)</text>
+  <text class="mono" x="288" y="252">Soft: (Λ(e) ∨ p(m,k*) ∨ q(w,l*) ∨ z_e)   [OPT]</text>
+  <text class="body" x="288" y="268">O(log d) binary-search cut indices (tie-invariant)</text>
+
+  <rect class="card" x="278" y="286" width="296" height="74" rx="3" />
+  <text class="card-title" x="288" y="303">F3: κ-Truncated Bidirectional Totalizer</text>
+  <text class="mono" x="288" y="320">η_g ↔ (Σ_{e ∈ E_g^count} x_e ≥ κ_g)  [Var A &amp; B]</text>
+  <text class="mono" x="288" y="336">3b-Up + 3b-Down  |  C_BT ≤ 5nκ + 2n⌈log κ⌉ + 6n</text>
+  <text class="body" x="288" y="352">Admissibility: (¬x_e ∨ η_g^eff)  ∀e ∈ E_g^sens</text>
+
+  <rect class="card-alt" x="278" y="370" width="296" height="74" rx="3" />
+  <text class="card-title" x="288" y="387">F4: Conditional DM-Hall Cuts &amp; Adaptive PB</text>
+  <text class="mono" x="288" y="404">Hopcroft-Karp + Alt-BFS on H_g = E \ E_g^sens</text>
+  <text class="mono" x="288" y="420">Hall Cut: (η_g^eff ∨ ¬o_g,c+1^Hall)  [capped]</text>
+  <text class="body" x="288" y="436">pindakaas PB: Totalizer/Bin (m·B ≤ 2500) else Adder</text>
+
+  
+  <rect class="col-frame" x="620" y="84" width="248" height="372" rx="4" />
+  <rect class="col-hdr" x="620" y="84" width="248" height="27" rx="4" />
+  <rect class="col-hdr" x="620" y="102" width="248" height="9" />
+  <text class="col-hdr-txt" x="744" y="101.5" text-anchor="middle">3. EXACT SOLVING (CaDiCaL195)</text>
+
+  <rect class="card" x="632" y="124" width="224" height="94" rx="3" />
+  <text class="card-title" x="642" y="141">OPT: Weighted Partial MaxSAT</text>
+  <text class="mono" x="642" y="159">RC2Stratified (exhaust, minz)</text>
+  <text class="mono" x="642" y="176">max Σ w_e x_e − Σ W_e^BP z_e</text>
+  <text class="body" x="642" y="194">Ablation: A0–A5 (Strat &amp; Unstrat)</text>
+  <text class="body" x="642" y="209">Spawn-isolated Windows timeout</text>
+
+  <rect class="card" x="632" y="230" width="224" height="90" rx="3" />
+  <text class="card-title" x="642" y="247">DEC: Feasibility (PN-TSM-DEC)</text>
+  <text class="mono" x="642" y="265">CaDiCaL195 (1 Thread)</text>
+  <text class="body" x="642" y="282">Hard clauses (F1–F4) only</text>
+  <text class="body" x="642" y="298">Logs CDCL conflicts &amp; PAR-2</text>
+  <text class="body" x="642" y="313">Direct DM-Hall pruning audit</text>
+
+  <rect class="card-alt" x="632" y="332" width="224" height="112" rx="3" />
+  <text class="card-title" x="642" y="349">MUS: Group Conflict Diagnosis</text>
+  <text class="mono" x="642" y="366">MUSX (CaDiCaL195) + Base B</text>
+  <text class="body" x="642" y="383">Semantic Tseitin Reactivation:</text>
+  <text class="mono" x="642" y="399">η̃_g ↔ (η_g ∨ ¬s_PeerLock(g))</text>
+  <text class="body" x="642" y="417">Explainable Groups H:</text>
+  <text class="mono" x="642" y="432">HardStab, PeerLock, PBPolicy</text>
+
+  
+  <rect class="col-frame" x="900" y="84" width="196" height="372" rx="4" />
+  <rect class="col-hdr" x="900" y="84" width="196" height="27" rx="4" />
+  <rect class="col-hdr" x="900" y="102" width="196" height="9" />
+  <text class="col-hdr-txt" x="998" y="101.5" text-anchor="middle">4. OUTPUTS &amp; BASELINES</text>
+
+  <rect class="card" x="912" y="124" width="172" height="92" rx="3" />
+  <text class="card-title" x="921" y="141">Optimal Equilibrium μ*</text>
+  <text class="mono" x="921" y="159">Model-read: x_e, η_g, z_e</text>
+  <text class="body" x="921" y="176">• Exact Objective F(μ*)</text>
+  <text class="body" x="921" y="192">• Status: SAT / UNSAT</text>
+  <text class="body" x="921" y="207">• CSV Checkpoint / Resume</text>
+
+  <rect class="card" x="912" y="228" width="172" height="90" rx="3" />
+  <text class="card-title" x="921" y="245">Minimal UNSAT Core M*</text>
+  <text class="body" x="921" y="263">• Irreducible blocking</text>
+  <text class="body" x="921" y="278">  norm &amp; PB conflicts</text>
+  <text class="body" x="921" y="294">• Relaxed SAT witnesses</text>
+  <text class="body" x="921" y="309">  for every removed h ∈ M*</text>
+
+  <rect class="card-alt" x="912" y="330" width="172" height="114" rx="3" />
+  <text class="card-title" x="921" y="347">Cross-Paradigm Baselines</text>
+  <text class="body" x="921" y="365">• MILP-HiGHS (CSC Sparse)</text>
+  <text class="body" x="921" y="381">• OR-Tools CP-SAT (1T)</text>
+  <text class="body" x="921" y="397">• ASP-Clingo (Prefix-Order)</text>
+  <text class="body" x="921" y="413">• RTB-GS / TBLS /</text>
+  <text class="body" x="921" y="429">  PeerRepair-LS</text>
+
+  
+  <rect class="ver-frame" x="24" y="492" width="1072" height="106" rx="4" />
+  <text class="ver-hdr" x="38" y="513">5. INDEPENDENT ZERO-SAT VERIFICATION &amp; AUDIT LAYER  (Strict isolation: zero imports of pysat / pindakaas / scipy / ortools / clingo)</text>
+
+  <rect class="card" x="38" y="524" width="336" height="60" rx="3" />
+  <text class="card-title" x="48" y="543">Zero-SAT Verifier (pn_tsm/verifier.py)</text>
+  <text class="mono" x="48" y="560">Checks C1–C4, η_g == g(μ), z_e == BP_soft(μ)</text>
+  <text class="body" x="48" y="575">Recomputes exact F(μ) &amp; relaxed MUS witnesses</text>
+
+  <rect class="card" x="392" y="524" width="336" height="60" rx="3" />
+  <text class="card-title" x="402" y="543">Brute-Force Oracle &amp; Counterexamples</text>
+  <text class="mono" x="402" y="560">Exact Enumeration (|E| ≤ 18) + Fuzz Suite</text>
+  <text class="body" x="402" y="575">Mandatory regression: CE-1, CE-2A, CE-2B, CE-3A</text>
+
+  <rect class="card" x="746" y="524" width="336" height="60" rx="3" />
+  <text class="card-title" x="756" y="543">Cross-Solver &amp; MUS Minimality Audit</text>
+  <text class="mono" x="756" y="560">100% OPT/DEC Match: RC2 = HiGHS = CP-SAT = ASP</text>
+  <text class="body" x="756" y="575">Independent CP-SAT certification of CaDiCaL MUSX</text>
+
+  
+  
+  <line class="wire" x1="236" y1="270" x2="264" y2="270" marker-end="url(#arrow)" />
+
+  
+  <line class="wire" x1="586" y1="275" x2="603" y2="275" />
+  <line class="wire" x1="603" y1="171" x2="603" y2="388" />
+  <line class="wire" x1="603" y1="171" x2="618" y2="171" marker-end="url(#arrow)" />
+  <line class="wire" x1="603" y1="275" x2="618" y2="275" marker-end="url(#arrow)" />
+  <line class="wire" x1="603" y1="388" x2="618" y2="388" marker-end="url(#arrow)" />
+
+  
+  <line class="wire" x1="868" y1="171" x2="898" y2="171" marker-end="url(#arrow)" />
+  <line class="wire" x1="868" y1="275" x2="898" y2="275" marker-end="url(#arrow)" />
+  <line class="wire" x1="868" y1="388" x2="898" y2="388" marker-end="url(#arrow)" />
+
+  
+  <line class="wire-dashed" x1="130" y1="456" x2="130" y2="490" marker-end="url(#arrow-gray)" />
+  <text class="edge-lbl" x="138" y="477">Raw Instance I (Bypass Encoder)</text>
+
+  <line class="wire-dashed" x1="744" y1="456" x2="744" y2="490" marker-end="url(#arrow-gray)" />
+  <text class="edge-lbl" x="752" y="477">SAT Models &amp; Cores</text>
+
+  <line class="wire-dashed" x1="998" y1="456" x2="998" y2="490" marker-end="url(#arrow-gray)" />
+  <text class="edge-lbl" x="1006" y="477">Baseline Audit</text>
+</svg>

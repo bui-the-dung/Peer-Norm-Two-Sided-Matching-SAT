@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pn-tsm-sat"
+version = "0.1.0"
+description = "Formal WCNF Encoding, Conditional DM Hall Cuts, MUSX Diagnostics, and Zero-SAT Verification for PN-TSM"
+requires-python = ">=3.10"
+dependencies = [
+    "python-sat",
+    "pindakaas",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

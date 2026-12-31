@@ -1,0 +1,83 @@
+"""PN-TSM: Peer-Norm Constrained Two-Tier tau-Margin Stable Matching."""
+
+from .counterexamples import (
+    DEFAULT_UNSAT_3SAT_4CLAUSE,
+    build_ce1_outside_option_guard,
+    build_ce2a_one_way_cheat,
+    build_ce2b_3sat_reduction,
+    build_ce2b_unsat_2k_ring,
+    build_ce3a_wbp_regimes,
+    generate_random_instance,
+)
+from .encoder import (
+    ALL_ABLATION_PROFILES,
+    AblationProfile,
+    EncodedWCNF,
+    EncoderConfig,
+    encode_dec,
+    encode_mus,
+    encode_opt,
+)
+from .model import (
+    Q,
+    Edge,
+    PBConstraint,
+    PeerGroup,
+    PNTSMInstance,
+    compute_exact_tau,
+    quantize,
+    require_int,
+)
+from .solver import (
+    CADICAL_SOLVER,
+    DecResult,
+    MUSResult,
+    SolveResult,
+    solve_dec,
+    solve_mus,
+    solve_opt,
+)
+from .verifier import (
+    BruteForceResult,
+    VerificationReport,
+    brute_force_solve,
+    verify_relaxed_witness,
+    verify_solution,
+)
+
+__all__ = [
+    "Q",
+    "Edge",
+    "PBConstraint",
+    "PeerGroup",
+    "PNTSMInstance",
+    "compute_exact_tau",
+    "quantize",
+    "require_int",
+    "AblationProfile",
+    "ALL_ABLATION_PROFILES",
+    "EncoderConfig",
+    "EncodedWCNF",
+    "encode_opt",
+    "encode_dec",
+    "encode_mus",
+    "CADICAL_SOLVER",
+    "SolveResult",
+    "DecResult",
+    "MUSResult",
+    "solve_opt",
+    "solve_dec",
+    "solve_mus",
+    "VerificationReport",
+    "BruteForceResult",
+    "verify_solution",
+    "verify_relaxed_witness",
+    "brute_force_solve",
+    "DEFAULT_UNSAT_3SAT_4CLAUSE",
+    "build_ce1_outside_option_guard",
+    "build_ce2a_one_way_cheat",
+    "build_ce2b_unsat_2k_ring",
+    "build_ce2b_3sat_reduction",
+    "build_ce3a_wbp_regimes",
+    "generate_random_instance",
+]
