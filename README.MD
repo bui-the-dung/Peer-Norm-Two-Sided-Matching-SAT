@@ -5,6 +5,7 @@
 [![Zero-SAT Verifier](https://img.shields.io/badge/Zero--SAT_Verifier-100%25_Pass-16A34A?style=flat-square)](#reproducibility)
 [![Artifact](https://img.shields.io/badge/Artifact-Open--Source_Research-7C3AED?style=flat-square)](#citation)
 [![Results](https://img.shields.io/badge/Benchmarks-DEC_%7C_MUSX_%7C_OPT-D97706?style=flat-square)](#scaling-benchmark-results)
+[Formulation](./docs/FORMULATION.md) · [Encoding Profiles](#encoding-profiles) · [Scaling Results](#scaling-benchmark-results) · [Observed Boundaries](#observed-boundaries--non-claims) · [Repository Layout](#repository-layout) · [Reproducibility](#reproducibility) · [Citation](#citation)
 <!-- Uncomment after linking Zenodo Release:
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-0EA5E9?style=flat-square)](https://doi.org/10.5281/zenodo.XXXXXXX)
 -->
