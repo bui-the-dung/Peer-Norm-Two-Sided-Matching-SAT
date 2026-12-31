@@ -92,20 +92,20 @@ Timeout: `120s` per instance (`PAR-2 = 240s` on timeout), `80` instances per sol
 
 ## Pilot Experiments & Phase-Transition Analysis
 
-To pinpoint the exact optimization boundary below $N = 50$ and evaluate encoding behavior across phase transitions, utility perturbations, and real bipartite preference graphs (OpenML 40536, 20 waves), we include four pilot diagnostics:
+To pinpoint the exact optimization boundary below $`N = 50`$ and evaluate encoding behavior across phase transitions, utility perturbations, and real bipartite preference graphs (OpenML 40536, 20 waves), we include four pilot diagnostics:
 
-### 1. Small-Scale `OPT` Ablation Boundary ($N \in \lbrace 15, 25, 40 \rbrace$)
+### 1. Small-Scale `OPT` Ablation Boundary ($`N \in \{15, 25, 40\}`$)
 
 <p align="center">
-  <img src="assets/pilot_e1_ablation.png" width="82%" alt="Pilot-E1 Separated Ablation Scaling">
+  <img src="assets/pilot_e1_ablation.png" width="82%" alt="Pilot-E1 Separated Ablation Scaling" />
 </p>
 
-*Weight stratification (`Strat`) is critical for `RC2` even at $N = 15$, while all `RC2` profiles hit the optimization timeout wall at $N = 40$—consistent with the $N \ge 50$ boundary observed in `scale_opt.csv`.*
+*Weight stratification (`Strat`) is critical for `RC2` even at $`N = 15`$, while all `RC2` profiles hit the optimization timeout wall at $`N = 40`$—consistent with the $`N \ge 50`$ boundary observed in `scale_opt.csv`.*
 
-### 2. Phase Transition Across Peer-Norm Ratio ($\kappa_g / \lvert E_g^{\mathrm{pio}} \rvert$)
+### 2. Phase Transition Across Peer-Norm Ratio ($`\kappa_g / \lvert E_g^{\mathrm{pio}} \rvert`$)
 
 <p align="center">
-  <img src="assets/pilot_e2_phase.png" width="90%" alt="Pilot-E2 Calibrated Phase Transition">
+  <img src="assets/pilot_e2_phase.png" width="90%" alt="Pilot-E2 Calibrated Phase Transition" />
 </p>
 
 *As the peer-norm activation ratio tightens from `0.40` (90% SAT) to `0.70` (10% SAT), `RC2(A5)` outperforms `MILP-HiGHS`, `CP-SAT`, and `ASP-Clingo` in median PAR-2 time.*
@@ -113,17 +113,16 @@ To pinpoint the exact optimization boundary below $N = 50$ and evaluate encoding
 ### 3. Real Bipartite Preference Graphs & Noise Robustness
 
 <p align="center">
-  <img src="assets/pilot_e4_columbia.png" width="88%" alt="Pilot-E4 Real Bipartite Waves Benchmark">
+  <img src="assets/pilot_e4_columbia.png" width="88%" alt="Pilot-E4 Real Bipartite Waves Benchmark" />
 </p>
 
 <p align="center">
-  <img src="assets/pilot_e4_noise.png" width="88%" alt="Pilot-E4 Noise Robustness">
+  <img src="assets/pilot_e4_noise.png" width="88%" alt="Pilot-E4 Noise Robustness" />
 </p>
 
-*Across 20 real bipartite preference graphs (OpenML 40536, used strictly as empirical graph topology), `RC2(A5)` is fastest on most waves while `MILP-HiGHS` avoids timeouts on the 5 densest waves (Waves 9, 11, 14, 15, 21). Under $\pm 20\%$ utility perturbation, two-tier $\tau$-margin (`PN-TSM-EB`) reduces matching instability and preserves a higher true-welfare ratio than the zero-margin baseline (`Raw-alpha0`).*
+*Across 20 real bipartite preference graphs (OpenML 40536, used strictly as empirical graph topology), `RC2(A5)` is fastest on most waves while `MILP-HiGHS` avoids timeouts on the 5 densest waves (Waves 9, 11, 14, 15, 21). Under $`\pm 20\%`$ utility perturbation, two-tier $`\tau`$-margin (`PN-TSM-EB`) reduces matching instability and preserves a higher true-welfare ratio than the zero-margin baseline (`Raw-alpha0`).*
 
 ---
-
 ## Observed Boundaries & Non-Claims
 
 - **Where SAT / `MUSX` excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), phase-transition regimes, robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N = 1000, k = 25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
