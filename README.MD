@@ -35,6 +35,9 @@ To isolate the impact of each SAT/MaxSAT encoding component, four ablation profi
 ---
 
 ## Scaling Benchmark Results
+<p align="center">
+  <img src="./assets/ten_hinh_cua_ban.png" width="85%" alt="Scaling Benchmark Results">
+</p>
 
 All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in [`results/scale_dec_mus.csv`](./results/scale_dec_mus.csv) and `207/207` rows in [`results/scale_opt.csv`](./results/scale_opt.csv) passed with `verified_ok = True` and `0` cross-solver disagreements).
 
