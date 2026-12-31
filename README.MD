@@ -78,12 +78,10 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 | Solver | $N = 50$ | $N = 100$ | $N = 250$ | $N = 500$ | $N = 1000$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `MILP-HiGHS` | **10 / 10** (`0.43 s`) | **10 / 10** (`1.81 s`) | **10 / 10** (`6.54 s`) | **4 / 5** (`30.79 s`) | 0 / 5 (TO) |
-| `CP-SAT`\* | 2 / 7 (`300.03 s`) | — | — | — | — |
+| `CP-SAT` | 2 / 10 (`300.03 s`) | 0 / 4\* (TO) | — | — | — |
 | `RC2(A0 / A1 / A3 / A5)` | 0 / 10 (TO) | Skipped\*\* | Skipped\*\* | Skipped\*\* | Skipped\*\* |
 
-*\*Partial snapshot for `CP-SAT` at $N=50$ (2 solved matching `MILP-HiGHS` objectives identically: `1221` and `1279`; 5 timed out).*  
-*\*\*Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N=50$.*
-
+*\*Stopped after 4 consecutive 300 s timeouts at $N=100$ (`s=0..3`); both solved instances at $N=50$ matched `MILP-HiGHS` objectives identically (`1221` and `1279`).*
 ---
 
 ## Observed Boundaries & Non-Claims
