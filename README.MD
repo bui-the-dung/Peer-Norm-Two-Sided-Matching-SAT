@@ -6,11 +6,7 @@
 [![Artifact](https://img.shields.io/badge/Artifact-Open--Source_Research-7C3AED?style=flat-square)](#citation)
 [![Results](https://img.shields.io/badge/Benchmarks-DEC_%7C_MUSX_%7C_OPT-D97706?style=flat-square)](#scaling-benchmark-results)
 
-<!-- Uncomment after linking Zenodo Release:
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-0EA5E9?style=flat-square)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
-
-[Formulation](./docs/FORMULATION.md) · [Encoding Profiles](#encoding-profiles) · [Scaling Results](#scaling-benchmark-results) · [Observed Boundaries](#observed-boundaries--non-claims) · [Repository Layout](#repository-layout) · [Reproducibility](#reproducibility) · [Citation](#citation)
+[Formulation](./docs/FORMULATION.md) · [Architecture](#system-architecture) · [Encoding Profiles](#encoding-profiles) · [Scaling Results](#scaling-benchmark-results) · [Pilot Analysis](#pilot-experiments--phase-transition-analysis) · [Observed Boundaries](#observed-boundaries--non-claims) · [Reproducibility](#reproducibility) · [Citation](#citation)
 
 ---
 
@@ -21,9 +17,17 @@ An open-source research artifact providing exact SAT/MaxSAT encodings, Minimal U
 
 ---
 
+## System Architecture
+
+<p align="center">
+  <img src="assets/architecture.svg" width="95%" alt="PN-TSM Encoding and Verification Architecture">
+</p>
+
+---
+
 ## Encoding Profiles
 
-To isolate the impact of each SAT/MaxSAT encoding component, four ablation profiles are benchmarked alongside external paradigm baselines:
+To isolate the impact of each SAT/MaxSAT encoding component (see [`docs/FORMULATION.md`](./docs/FORMULATION.md) for full WCNF clauses and proofs), four ablation profiles are benchmarked alongside external paradigm baselines:
 
 | Profile | Stratification / Cardinality | Bidirectional Totalizer (`BiTot`) | Capped `DM-Hall` Cuts | Primary Role |
 | :--- | :--- | :---: | :---: | :--- |
@@ -35,43 +39,12 @@ To isolate the impact of each SAT/MaxSAT encoding component, four ablation profi
 ---
 
 ## Scaling Benchmark Results
-## Pilot Experiments & Phase-Transition Analysis
 
-To pinpoint the exact optimization boundary below $N = 50$ and evaluate encoding behavior across phase transitions, utility perturbations, and real bipartite preference graphs (OpenML 40536, 20 waves), we include four pilot diagnostics:
+All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in [`results/scale_dec_mus.csv`](./results/scale_dec_mus.csv) and `214/214` rows in [`results/scale_opt.csv`](./results/scale_opt.csv) passed with `verified_ok = True` and `0` cross-solver disagreements).
 
-### 1. Small-Scale `OPT` Ablation Boundary ($N \in \{15, 25, 40\}$)
+### 1. Decision Feasibility (`DEC`) — Overall Across $N \in \lbrace 50, 100, 250, 500, 1000 \rbrace$, $k \in \lbrace 15, 25 \rbrace$
 
-<p align="center">
-  <img src="assets/pilot_e1_ablation.png" width="82%" alt="Pilot-E1 Separated Ablation Scaling">
-</p>
-
-*Weight stratification (`Strat`) is critical for `RC2` even at $N = 15$, while all `RC2` profiles hit the optimization timeout wall at $N = 40$—consistent with the $N \ge 50$ boundary observed in `scale_opt.csv`.*
-
-### 2. Phase Transition Across Peer-Norm Ratio ($\kappa_g / |E_g^{\text{pio}}|$)
-
-<p align="center">
-  <img src="assets/pilot_e2_phase.png" width="90%" alt="Pilot-E2 Calibrated Phase Transition">
-</p>
-
-*As the peer-norm activation ratio tightens from `0.40` (90% SAT) to `0.70` (10% SAT), `RC2(A5)` outperforms `MILP-HiGHS`, `CP-SAT`, and `ASP-Clingo` in median PAR-2 time.*
-
-### 3. Real Bipartite Preference Graphs & Noise Robustness
-
-<p align="center">
-  <img src="assets/pilot_e4_columbia.jpg" width="88%" alt="Pilot-E4 Real Bipartite Waves Benchmark">
-</p>
-
-<p align="center">
-  <img src="assets/pilot_e4_noise.png" width="88%" alt="Pilot-E4 Noise Robustness">
-</p>
-
-*Across 20 real bipartite preference graphs (OpenML 40536, used strictly as empirical graph topology), `RC2(A5)` is fastest on most waves while `MILP-HiGHS` avoids timeouts on the 5 densest waves (Waves 9, 11, 14, 15, 21). Under $\pm 20\%$ utility perturbation, two-tier $\tau$-margin (`PN-TSM-EB`) reduces matching instability and preserves a higher true-welfare ratio than the zero-margin baseline (`Raw-alpha0`).*
-
-All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in [`results/scale_dec_mus.csv`](./results/scale_dec_mus.csv) and `207/207` rows in [`results/scale_opt.csv`](./results/scale_opt.csv) passed with `verified_ok = True` and `0` cross-solver disagreements).
-
-### 1. Decision Feasibility (`DEC`) — Overall Across $N \in \{50, 100, 250, 500, 1000\}, k \in \{15, 25\}$
-
-Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per solver.
+Timeout: `120s` per instance (`PAR-2 = 240s` on timeout), `80` instances per solver.
 
 | Solver / Encoding Profile | Solved | Timeout | Median (s) | Mean PAR-2 (s) | Max (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -117,12 +90,45 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 
 ---
 
+## Pilot Experiments & Phase-Transition Analysis
+
+To pinpoint the exact optimization boundary below $N = 50$ and evaluate encoding behavior across phase transitions, utility perturbations, and real bipartite preference graphs (OpenML 40536, 20 waves), we include four pilot diagnostics:
+
+### 1. Small-Scale `OPT` Ablation Boundary ($N \in \lbrace 15, 25, 40 \rbrace$)
+
+<p align="center">
+  <img src="assets/pilot_e1_ablation.png" width="82%" alt="Pilot-E1 Separated Ablation Scaling">
+</p>
+
+*Weight stratification (`Strat`) is critical for `RC2` even at $N = 15$, while all `RC2` profiles hit the optimization timeout wall at $N = 40$—consistent with the $N \ge 50$ boundary observed in `scale_opt.csv`.*
+
+### 2. Phase Transition Across Peer-Norm Ratio ($\kappa_g / \lvert E_g^{\mathrm{pio}} \rvert$)
+
+<p align="center">
+  <img src="assets/pilot_e2_phase.png" width="90%" alt="Pilot-E2 Calibrated Phase Transition">
+</p>
+
+*As the peer-norm activation ratio tightens from `0.40` (90% SAT) to `0.70` (10% SAT), `RC2(A5)` outperforms `MILP-HiGHS`, `CP-SAT`, and `ASP-Clingo` in median PAR-2 time.*
+
+### 3. Real Bipartite Preference Graphs & Noise Robustness
+
+<p align="center">
+  <img src="assets/pilot_e4_columbia.png" width="88%" alt="Pilot-E4 Real Bipartite Waves Benchmark">
+</p>
+
+<p align="center">
+  <img src="assets/pilot_e4_noise.png" width="88%" alt="Pilot-E4 Noise Robustness">
+</p>
+
+*Across 20 real bipartite preference graphs (OpenML 40536, used strictly as empirical graph topology), `RC2(A5)` is fastest on most waves while `MILP-HiGHS` avoids timeouts on the 5 densest waves (Waves 9, 11, 14, 15, 21). Under $\pm 20\%$ utility perturbation, two-tier $\tau$-margin (`PN-TSM-EB`) reduces matching instability and preserves a higher true-welfare ratio than the zero-margin baseline (`Raw-alpha0`).*
+
+---
 
 ## Observed Boundaries & Non-Claims
 
-* **Where SAT / `MUSX` excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N = 1000, k = 25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
-* **Where MILP dominates:** Exact weighted optimization (`OPT`) on dense/large instances ($N \ge 50, k = 15$), where `RC2` hits core-guided weight stratification bottlenecks while `MILP-HiGHS` leverages tight bipartite LP relaxations up to $N = 500$.
-* **Non-claim on `MUSX`:** Scaling `MUSX` timings reflect synthetic conflict scenarios; direct IIS comparisons against MILP/CP infeasibility explainers remain future work.
+- **Where SAT / `MUSX` excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), phase-transition regimes, robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N = 1000, k = 25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
+- **Where MILP dominates:** Exact weighted optimization (`OPT`) on dense/large instances ($N \ge 50, k = 15$), where `RC2` hits core-guided weight stratification bottlenecks while `MILP-HiGHS` leverages tight bipartite LP relaxations up to $N = 500$.
+- **Non-claim on `MUSX`:** Scaling `MUSX` timings reflect synthetic conflict scenarios; direct IIS comparisons against MILP/CP infeasibility explainers remain future work.
 
 ---
 
@@ -130,11 +136,12 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 
 ```text
 pn-tsm-sat/
+├── assets/               # Architecture diagram & pilot experiment figures
+├── docs/                 # Formal specification & WCNF proofs (FORMULATION.md)
 ├── src/                  # Core encoders (A0–A5), solver wrappers, Zero-SAT verifier
 ├── scripts/              # Pilot & scaling benchmark runners
 ├── results/              # Raw verified CSV logs (pilot_benchmark, scale_dec_mus, scale_opt)
 ├── tests/                # Independent verification & cross-solver parity tests
-├── docs/                 # Technical specification & architecture notes
 ├── CITATION.cff          # GitHub citation metadata
 ├── requirements.txt      # Pinned solver & scientific Python dependencies
 └── LICENSE               # MIT License
