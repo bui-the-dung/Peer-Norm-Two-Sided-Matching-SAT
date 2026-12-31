@@ -1,0 +1,8 @@
+@software{bui2027pntsmsat,
+  author       = {Bui, The Dung},
+  title        = {{PN-TSM-SAT: Exact SAT/MaxSAT Encodings, MUSX Diagnostics, and Cross-Paradigm Benchmark for Peer-Norm Two-Sided Matching}},
+  year         = {2027},
+  publisher    = {GitHub},
+  version      = {1.0.0},
+  url          = {[https://github.com/bui-the-dung/pn-tsm-sat](https://github.com/bui-the-dung/pn-tsm-sat)}
+}
