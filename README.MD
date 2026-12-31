@@ -1,19 +1,41 @@
 # PN-TSM: SAT/MaxSAT Encodings & Cross-Paradigm Benchmark
 
-![License](https://img.shields.io/badge/license-MIT-111111?style=flat-square&labelColor=555555)
-![Python](https://img.shields.io/badge/python-3.10%2B-111111?style=flat-square&labelColor=555555)
-![Verification](https://img.shields.io/badge/Zero--SAT_Verifier-100%25_Pass-111111?style=flat-square&labelColor=555555)
-![Artifact](https://img.shields.io/badge/type-Open--Source_Research_Artifact-111111?style=flat-square&labelColor=555555)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
+[![Zero-SAT Verifier](https://img.shields.io/badge/Zero--SAT_Verifier-100%25_Pass-16A34A?style=flat-square)](#reproducibility)
+[![Artifact](https://img.shields.io/badge/Artifact-Open--Source_Research-7C3AED?style=flat-square)](#citation)
+[![Results](https://img.shields.io/badge/Benchmarks-DEC_%7C_MUSX_%7C_OPT-D97706?style=flat-square)](#scaling-benchmark-results)
+<!-- Uncomment after linking Zenodo Release:
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-0EA5E9?style=flat-square)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
 
-An open-source research artifact providing exact SAT/MaxSAT encodings, Minimal Unsatisfiable Subset (`MUSX`) diagnostics, an independent Zero-SAT verifier, and a single-threaded cross-paradigm benchmark (`CaDiCaL 195 / RC2`, `MILP-HiGHS`, `CP-SAT`, `ASP-Clingo`) for **Peer-Norm Two-Sided Matching (PN-TSM)**.
+[Encoding Profiles](#encoding-profiles) · [Scaling Results](#scaling-benchmark-results) · [Observed Boundaries](#observed-boundaries--non-claims) · [Repository Layout](#repository-layout) · [Reproducibility](#reproducibility) · [Citation](#citation)
 
-> **Scope Note:** Peer-norm activation thresholds, outside options, and two-tier tolerance margins serve strictly as *modeling motivation* for a combinatorial matching problem with endogenous group constraints. This repository makes no empirical sociological or psychological claims.
+---
+
+An open-source research artifact providing exact SAT/MaxSAT encodings, Minimal Unsatisfiable Subset (`MUSX`) diagnostics, an independent Zero-SAT verifier, and a single-threaded cross-paradigm benchmark (**CaDiCaL 195 / RC2**, **MILP-HiGHS**, **CP-SAT**, **ASP-Clingo**) for **Peer-Norm Two-Sided Matching (PN-TSM)**.
+
+> [!NOTE]
+> **Scope & Modeling Motivation:** Peer-norm activation thresholds ($\kappa_g$), outside options, and two-tier tolerance margins ($\tau$) serve strictly as *modeling motivation* for a combinatorial matching problem with endogenous group constraints. This repository makes no empirical sociological or psychological claims.
+
+---
+
+## Encoding Profiles
+
+To isolate the impact of each SAT/MaxSAT encoding component, four ablation profiles are benchmarked alongside external paradigm baselines:
+
+| Profile | Stratification / Cardinality | Bidirectional Totalizer (`BiTot`) | Capped `DM-Hall` Cuts | Primary Role |
+| :--- | :--- | :---: | :---: | :--- |
+| `A0_Naive_Strat` | Naive pairwise / direct | — | — | Unoptimized SAT baseline |
+| `A1_Prefix_Strat` | Prefix-sum stratification | — | — | Compact clause-size baseline |
+| `A3_Prefix_BiTot_RC2Opt` | Prefix-sum stratification | Yes | — | Best overall CDCL propagation |
+| `A5_Full_DMHall_Capped` | Prefix-sum stratification | Yes | Yes (capped) | Tightening `UNSAT` / dense phase transitions |
 
 ---
 
 ## Scaling Benchmark Results
 
-All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in `scale_dec_mus.csv` and `207/207` rows in `scale_opt.csv` passed with `verified_ok = True` and `0` cross-solver disagreements).
+All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in [`results/scale_dec_mus.csv`](./results/scale_dec_mus.csv) and `207/207` rows in [`results/scale_opt.csv`](./results/scale_opt.csv) passed with `verified_ok = True` and `0` cross-solver disagreements).
 
 ### 1. Decision Feasibility (`DEC`) — Overall Across $N \in \{50, 100, 250, 500, 1000\}, k \in \{15, 25\}$
 
@@ -41,7 +63,7 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 | `CP-SAT` | 4 / 5 | 83.8812 | 94.2097 | — | — | — |
 | `SAT-DEC(A0_Naive_Strat)` | 2 / 5 | 120.7846 | 169.3476 | 97,943 | 1,272,388 | 250,470 |
 
-*Key observation:* Replacing naive stratification (`A0`) with prefix-sum + bidirectional totalizer encoding (`A3`) reduces CDCL conflicts by **>20x** (`250,470` $\to$ `12,367`) and eliminates all timeouts at $N = 1000, k = 25$.
+> Replacing naive stratification (`A0`) with prefix-sum + bidirectional totalizer encoding (`A3`) reduces CDCL conflicts by **>20x** (`250,470` $\to$ `12,367`) and eliminates all timeouts at $N = 1000, k = 25$.
 
 ### 3. Conflict Diagnosis Scaling (`MUSX` with `CaDiCaL 195`, `80 / 80` Certified `UNSAT`)
 
@@ -65,19 +87,31 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 
 ## Observed Boundaries & Non-Claims
 
-* **Where SAT/MUSX excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N=1000, k=25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
-* **Where MILP dominates:** Exact weighted optimization (`OPT`) on dense/large instances ($N \ge 50, k=15$), where `RC2` hits core-guided weight stratification bottlenecks while `MILP-HiGHS` leverages tight bipartite LP relaxations up to $N = 500$.
+* **Where SAT / `MUSX` excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N = 1000, k = 25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
+* **Where MILP dominates:** Exact weighted optimization (`OPT`) on dense/large instances ($N \ge 50, k = 15$), where `RC2` hits core-guided weight stratification bottlenecks while `MILP-HiGHS` leverages tight bipartite LP relaxations up to $N = 500$.
 * **Non-claim on `MUSX`:** Scaling `MUSX` timings reflect synthetic conflict scenarios; direct IIS comparisons against MILP/CP infeasibility explainers remain future work.
 
 ---
 
+## Repository Layout
+
+```text
+pn-tsm-sat/
+├── src/                  # Core encoders (A0–A5), solver wrappers, Zero-SAT verifier
+├── scripts/              # Pilot & scaling benchmark runners
+├── results/              # Raw verified CSV logs (pilot_benchmark, scale_dec_mus, scale_opt)
+├── tests/                # Independent verification & cross-solver parity tests
+├── docs/                 # Technical specification & architecture notes
+├── CITATION.cff          # GitHub citation metadata
+├── requirements.txt      # Pinned solver & scientific Python dependencies
+└── LICENSE               # MIT License
+
 ## Reproducibility
 
-```bash
-# 1. Install locked dependencies
+# 1. Install pinned dependencies
 pip install -r requirements.txt
 
-# 2. Run independent Zero-SAT verification & unit tests
+# 2. Run independent Zero-SAT verification & parity tests
 pytest -q
 
 # 3. Reproduce DEC & MUSX scaling benchmark (640 runs)
@@ -88,3 +122,23 @@ python scripts/run_scale_benchmark.py \
   --timeout 120 \
   --output results/scale_dec_mus.csv \
   --resume
+
+# 4. Reproduce OPT boundary benchmark (k=15, auto-skip on 100% timeout)
+python scripts/run_scale_benchmark.py \
+  --sizes 50 100 250 500 1000 \
+  --degrees 15 \
+  --tasks OPT \
+  --timeout 300 \
+  --skip-after-all-timeout \
+  --output results/scale_opt.csv \
+  --resume
+
+##Citation
+@software{bui2027pntsmsat,
+  author       = {Bui, The Dung},
+  title        = {{PN-TSM-SAT: Exact SAT/MaxSAT Encodings, MUSX Diagnostics, and Cross-Paradigm Benchmark for Peer-Norm Two-Sided Matching}},
+  year         = {2027},
+  publisher    = {GitHub},
+  version      = {1.0.0},
+  url          = {[https://github.com/bui-the-dung/pn-tsm-sat](https://github.com/bui-the-dung/pn-tsm-sat)}
+}
