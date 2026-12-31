@@ -105,9 +105,13 @@ pn-tsm-sat/
 ├── CITATION.cff          # GitHub citation metadata
 ├── requirements.txt      # Pinned solver & scientific Python dependencies
 └── LICENSE               # MIT License
+```
+
+---
 
 ## Reproducibility
 
+```bash
 # 1. Install pinned dependencies
 pip install -r requirements.txt
 
@@ -132,8 +136,15 @@ python scripts/run_scale_benchmark.py \
   --skip-after-all-timeout \
   --output results/scale_opt.csv \
   --resume
+```
 
-##Citation
+---
+
+## Citation
+
+If you reuse the encodings, benchmark generator, or Zero-SAT verifier, please use GitHub's **"Cite this repository"** button ([`CITATION.cff`](./CITATION.cff)) or the BibTeX entry below:
+
+```bibtex
 @software{bui2027pntsmsat,
   author       = {Bui, The Dung},
   title        = {{PN-TSM-SAT: Exact SAT/MaxSAT Encodings, MUSX Diagnostics, and Cross-Paradigm Benchmark for Peer-Norm Two-Sided Matching}},
@@ -142,3 +153,4 @@ python scripts/run_scale_benchmark.py \
   version      = {1.0.0},
   url          = {[https://github.com/bui-the-dung/pn-tsm-sat](https://github.com/bui-the-dung/pn-tsm-sat)}
 }
+```
