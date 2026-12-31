@@ -1,0 +1,215 @@
+exp,size,degree,seed,variant,profile,solver,task,status,encode_time_s,solve_time_s,spawn_overhead_s,total_time_s,par2_s,n_vars,n_hard,n_literals,n_hall_cuts,conflicts,objective,verified_ok,error_msg
+Scale-Exp1,50,15,0,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.013415,300.0,1.014164,300.013415,600.0,3383,9856,42037,0,,,True,
+Scale-Exp1,50,15,1,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.016956,300.0,1.181432,300.016956,600.0,3402,9884,42704,0,,,True,
+Scale-Exp1,50,15,2,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.012211,300.0,0.983486,300.012211,600.0,3372,9828,41227,0,,,True,
+Scale-Exp1,50,15,3,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.012156,300.0,0.956899,300.012156,600.0,3368,9798,40484,0,,,True,
+Scale-Exp1,50,15,4,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.012424,300.0,0.944946,300.012424,600.0,3386,9863,42284,0,,,True,
+Scale-Exp1,50,15,5,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.012809,300.0,0.971862,300.012809,600.0,3374,9834,41592,0,,,True,
+Scale-Exp1,50,15,6,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.013074,300.0,0.941946,300.013074,600.0,3393,9877,42837,0,,,True,
+Scale-Exp1,50,15,7,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.01286,300.0,0.974208,300.01286,600.0,3371,9822,40972,0,,,True,
+Scale-Exp1,50,15,8,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.01358,300.0,1.210669,300.01358,600.0,3396,9862,42165,0,,,True,
+Scale-Exp1,50,15,9,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,TIMEOUT,0.013773,300.0,1.19609,300.013773,600.0,3369,9800,40733,0,,,True,
+Scale-Exp1,100,15,0,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,1,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,2,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,3,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,4,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,5,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,6,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,7,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,8,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,9,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,0,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,1,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,2,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,3,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,4,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,5,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,6,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,7,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,8,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,9,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,0,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,1,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,2,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,3,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,4,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,0,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,1,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,2,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,3,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,4,A,A0_Naive_Strat,RC2(A0_Naive_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,50,15,0,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.011098,300.0,1.195782,300.011098,600.0,3383,11380,33180,0,,,True,
+Scale-Exp1,50,15,1,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.010889,300.0,1.316737,300.010889,600.0,3402,11408,33280,0,,,True,
+Scale-Exp1,50,15,2,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.01011,300.0,1.184512,300.01011,600.0,3372,11352,33103,0,,,True,
+Scale-Exp1,50,15,3,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.010902,300.0,1.15359,300.010902,600.0,3368,11322,33017,0,,,True,
+Scale-Exp1,50,15,4,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.011213,300.0,1.238204,300.011213,600.0,3386,11387,33202,0,,,True,
+Scale-Exp1,50,15,5,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.012537,300.0,6.676649,300.012537,600.0,3374,11358,33123,0,,,True,
+Scale-Exp1,50,15,6,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.010377,300.0,1.250416,300.010377,600.0,3393,11401,33251,0,,,True,
+Scale-Exp1,50,15,7,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.018518,300.0,1.22554,300.018518,600.0,3371,11346,33075,0,,,True,
+Scale-Exp1,50,15,8,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.01576,300.0,1.267996,300.01576,600.0,3396,11386,33220,0,,,True,
+Scale-Exp1,50,15,9,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,TIMEOUT,0.011795,300.0,1.254943,300.011795,600.0,3369,11324,33026,0,,,True,
+Scale-Exp1,100,15,0,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,1,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,2,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,3,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,4,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,5,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,6,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,7,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,8,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,9,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,0,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,1,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,2,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,3,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,4,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,5,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,6,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,7,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,8,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,9,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,0,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,1,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,2,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,3,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,4,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,0,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,1,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,2,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,3,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,4,A,A1_Prefix_Strat,RC2(A1_Prefix_Strat),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,50,15,0,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.009724,300.0,1.160443,300.009724,600.0,3601,14149,37201,0,,,True,
+Scale-Exp1,50,15,1,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.01332,300.0,1.214027,300.01332,600.0,3620,14177,37301,0,,,True,
+Scale-Exp1,50,15,2,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.008782,300.0,1.253048,300.008782,600.0,3590,14121,37124,0,,,True,
+Scale-Exp1,50,15,3,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.008442,300.0,1.220232,300.008442,600.0,3586,14091,37038,0,,,True,
+Scale-Exp1,50,15,4,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.015499,300.0,1.247274,300.015499,600.0,3604,14156,37223,0,,,True,
+Scale-Exp1,50,15,5,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.0105,300.0,1.144674,300.0105,600.0,3592,14127,37144,0,,,True,
+Scale-Exp1,50,15,6,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.008533,300.0,1.170336,300.008533,600.0,3611,14170,37272,0,,,True,
+Scale-Exp1,50,15,7,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.010591,300.0,1.145194,300.010591,600.0,3589,14115,37096,0,,,True,
+Scale-Exp1,50,15,8,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.009885,300.0,1.200959,300.009885,600.0,3614,14155,37241,0,,,True,
+Scale-Exp1,50,15,9,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,TIMEOUT,0.008505,300.0,1.199657,300.008505,600.0,3587,14093,37047,0,,,True,
+Scale-Exp1,100,15,0,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,1,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,2,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,3,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,4,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,5,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,6,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,7,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,8,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,9,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,0,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,1,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,2,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,3,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,4,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,5,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,6,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,7,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,8,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,9,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,0,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,1,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,2,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,3,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,4,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,0,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,1,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,2,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,3,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,4,A,A3_Prefix_BiTot_RC2Opt,RC2(A3_Prefix_BiTot_RC2Opt),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,50,15,0,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.013899,300.0,1.199542,300.013899,600.0,3753,14518,38130,4,,,True,
+Scale-Exp1,50,15,1,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.016608,300.0,1.201054,300.016608,600.0,3772,14546,38230,4,,,True,
+Scale-Exp1,50,15,2,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.016389,300.0,1.239034,300.016389,600.0,3742,14490,38053,4,,,True,
+Scale-Exp1,50,15,3,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.010259,300.0,1.202998,300.010259,600.0,3738,14460,37967,4,,,True,
+Scale-Exp1,50,15,4,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.011707,300.0,1.178579,300.011707,600.0,3756,14525,38152,4,,,True,
+Scale-Exp1,50,15,5,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.011475,300.0,1.293617,300.011475,600.0,3744,14496,38073,4,,,True,
+Scale-Exp1,50,15,6,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.009876,300.0,1.164813,300.009876,600.0,3763,14539,38201,4,,,True,
+Scale-Exp1,50,15,7,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.010863,300.0,1.28042,300.010863,600.0,3741,14484,38025,4,,,True,
+Scale-Exp1,50,15,8,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.010534,300.0,1.22139,300.010534,600.0,3766,14524,38170,4,,,True,
+Scale-Exp1,50,15,9,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,TIMEOUT,0.012502,300.0,1.195732,300.012502,600.0,3739,14462,37976,4,,,True,
+Scale-Exp1,100,15,0,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,1,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,2,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,3,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,4,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,5,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,6,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,7,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,8,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,100,15,9,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,0,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,1,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,2,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,3,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,4,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,5,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,6,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,7,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,8,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,250,15,9,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,0,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,1,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,2,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,3,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,500,15,4,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,0,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,1,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,2,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,3,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,1000,15,4,A,A5_Full_DMHall_Capped,RC2(A5_Full_DMHall_Capped),OPT,SKIPPED_AFTER_TIMEOUT,,,,,600.0,,,,,,,True,skipped after 100% timeout at smaller N
+Scale-Exp1,50,15,0,A,,MILP-HiGHS,OPT,SAT,0.004047,0.238931,0.0,0.242979,0.242979,,,,,,1221,True,
+Scale-Exp1,50,15,1,A,,MILP-HiGHS,OPT,SAT,0.006088,0.371539,0.0,0.377627,0.377627,,,,,,1279,True,
+Scale-Exp1,50,15,2,A,,MILP-HiGHS,OPT,SAT,0.009278,0.554975,0.0,0.564254,0.564254,,,,,,1209,True,
+Scale-Exp1,50,15,3,A,,MILP-HiGHS,OPT,SAT,0.005504,1.302132,0.0,1.307635,1.307635,,,,,,1174,True,
+Scale-Exp1,50,15,4,A,,MILP-HiGHS,OPT,SAT,0.005007,0.258876,0.0,0.263883,0.263883,,,,,,1195,True,
+Scale-Exp1,50,15,5,A,,MILP-HiGHS,OPT,SAT,0.004943,1.295946,0.0,1.300889,1.300889,,,,,,1163,True,
+Scale-Exp1,50,15,6,A,,MILP-HiGHS,OPT,SAT,0.004402,0.410547,0.0,0.414949,0.414949,,,,,,1227,True,
+Scale-Exp1,50,15,7,A,,MILP-HiGHS,OPT,SAT,0.003847,0.221256,0.0,0.225103,0.225103,,,,,,1190,True,
+Scale-Exp1,50,15,8,A,,MILP-HiGHS,OPT,SAT,0.006945,0.764178,0.0,0.771123,0.771123,,,,,,1221,True,
+Scale-Exp1,50,15,9,A,,MILP-HiGHS,OPT,SAT,0.004144,0.4317,0.0,0.435844,0.435844,,,,,,1191,True,
+Scale-Exp1,100,15,0,A,,MILP-HiGHS,OPT,SAT,0.008156,1.295236,0.0,1.303393,1.303393,,,,,,2530,True,
+Scale-Exp1,100,15,1,A,,MILP-HiGHS,OPT,SAT,0.0111,3.289723,0.0,3.300824,3.300824,,,,,,2499,True,
+Scale-Exp1,100,15,2,A,,MILP-HiGHS,OPT,SAT,0.007607,0.933935,0.0,0.941542,0.941542,,,,,,2570,True,
+Scale-Exp1,100,15,3,A,,MILP-HiGHS,OPT,SAT,0.025116,2.661798,0.0,2.686913,2.686913,,,,,,2565,True,
+Scale-Exp1,100,15,4,A,,MILP-HiGHS,OPT,SAT,0.011956,1.752672,0.0,1.764628,1.764628,,,,,,2563,True,
+Scale-Exp1,100,15,5,A,,MILP-HiGHS,OPT,SAT,0.007519,0.829915,0.0,0.837434,0.837434,,,,,,2602,True,
+Scale-Exp1,100,15,6,A,,MILP-HiGHS,OPT,SAT,0.007306,2.336691,0.0,2.343997,2.343997,,,,,,2529,True,
+Scale-Exp1,100,15,7,A,,MILP-HiGHS,OPT,SAT,0.008804,1.840548,0.0,1.849352,1.849352,,,,,,2563,True,
+Scale-Exp1,100,15,8,A,,MILP-HiGHS,OPT,SAT,0.008018,1.368238,0.0,1.376256,1.376256,,,,,,2561,True,
+Scale-Exp1,100,15,9,A,,MILP-HiGHS,OPT,SAT,0.007581,3.17753,0.0,3.18511,3.18511,,,,,,2530,True,
+Scale-Exp1,250,15,0,A,,MILP-HiGHS,OPT,SAT,0.019957,6.900762,0.0,6.920719,6.920719,,,,,,6732,True,
+Scale-Exp1,250,15,1,A,,MILP-HiGHS,OPT,SAT,0.025017,12.325999,0.0,12.351016,12.351016,,,,,,6670,True,
+Scale-Exp1,250,15,2,A,,MILP-HiGHS,OPT,SAT,0.022249,4.815837,0.0,4.838086,4.838086,,,,,,6667,True,
+Scale-Exp1,250,15,3,A,,MILP-HiGHS,OPT,SAT,0.020032,9.193631,0.0,9.213663,9.213663,,,,,,6156,True,
+Scale-Exp1,250,15,4,A,,MILP-HiGHS,OPT,SAT,0.019785,5.203893,0.0,5.223678,5.223678,,,,,,6439,True,
+Scale-Exp1,250,15,5,A,,MILP-HiGHS,OPT,SAT,0.019341,12.354917,0.0,12.374257,12.374257,,,,,,6565,True,
+Scale-Exp1,250,15,6,A,,MILP-HiGHS,OPT,SAT,0.01907,4.47704,0.0,4.49611,4.49611,,,,,,6546,True,
+Scale-Exp1,250,15,7,A,,MILP-HiGHS,OPT,SAT,0.021339,6.332571,0.0,6.35391,6.35391,,,,,,6596,True,
+Scale-Exp1,250,15,8,A,,MILP-HiGHS,OPT,SAT,0.020998,3.420245,0.0,3.441244,3.441244,,,,,,6570,True,
+Scale-Exp1,250,15,9,A,,MILP-HiGHS,OPT,SAT,0.022019,6.703647,0.0,6.725666,6.725666,,,,,,6545,True,
+Scale-Exp1,500,15,0,A,,MILP-HiGHS,OPT,SAT,0.117785,15.800086,0.0,15.917871,15.917871,,,,,,13195,True,
+Scale-Exp1,500,15,1,A,,MILP-HiGHS,OPT,SAT,0.052155,30.733211,0.0,30.785366,30.785366,,,,,,12467,True,
+Scale-Exp1,500,15,2,A,,MILP-HiGHS,OPT,SAT,0.050501,133.483512,0.0,133.534013,133.534013,,,,,,13123,True,
+Scale-Exp1,500,15,3,A,,MILP-HiGHS,OPT,TIMEOUT,0.064814,300.0,0.0,300.064814,600.0,,,,,,,True,
+Scale-Exp1,500,15,4,A,,MILP-HiGHS,OPT,SAT,0.052254,28.207198,0.0,28.259452,28.259452,,,,,,12983,True,
+Scale-Exp1,1000,15,0,A,,MILP-HiGHS,OPT,TIMEOUT,0.113923,300.0,0.0,300.113923,600.0,,,,,,,True,
+Scale-Exp1,1000,15,1,A,,MILP-HiGHS,OPT,TIMEOUT,0.120616,300.0,0.0,300.120616,600.0,,,,,,,True,
+Scale-Exp1,1000,15,2,A,,MILP-HiGHS,OPT,TIMEOUT,0.122431,300.0,0.0,300.122431,600.0,,,,,,,True,
+Scale-Exp1,1000,15,3,A,,MILP-HiGHS,OPT,TIMEOUT,0.117787,300.0,0.0,300.117787,600.0,,,,,,,True,
+Scale-Exp1,1000,15,4,A,,MILP-HiGHS,OPT,TIMEOUT,0.163497,300.0,0.0,300.163497,600.0,,,,,,,True,
+Scale-Exp1,50,15,0,A,,CP-SAT,OPT,SAT,0.03272,74.083596,0.0,74.116316,74.116316,,,,,,1221,True,
+Scale-Exp1,50,15,1,A,,CP-SAT,OPT,SAT,0.033315,188.198713,0.0,188.232028,188.232028,,,,,,1279,True,
+Scale-Exp1,50,15,2,A,,CP-SAT,OPT,TIMEOUT,0.036591,300.0,0.0,300.036591,600.0,,,,,,,True,
+Scale-Exp1,50,15,3,A,,CP-SAT,OPT,TIMEOUT,0.037363,300.0,0.0,300.037363,600.0,,,,,,,True,
+Scale-Exp1,50,15,4,A,,CP-SAT,OPT,TIMEOUT,0.032952,300.0,0.0,300.032952,600.0,,,,,,,True,
+Scale-Exp1,50,15,5,A,,CP-SAT,OPT,TIMEOUT,0.032429,300.0,0.0,300.032429,600.0,,,,,,,True,
+Scale-Exp1,50,15,6,A,,CP-SAT,OPT,TIMEOUT,0.034799,300.0,0.0,300.034799,600.0,,,,,,,True,
+Scale-Exp1,50,15,7,A,,CP-SAT,OPT,TIMEOUT,0.031445,300.007224,0.0,300.03867,600.0,,,,,,,True,
+Scale-Exp1,50,15,8,A,,CP-SAT,OPT,TIMEOUT,0.041558,300.0,0.0,300.041558,600.0,,,,,,,True,
+Scale-Exp1,50,15,9,A,,CP-SAT,OPT,TIMEOUT,0.041174,300.0,0.0,300.041174,600.0,,,,,,,True,
+Scale-Exp1,100,15,0,A,,CP-SAT,OPT,TIMEOUT,0.084712,300.0,0.0,300.084712,600.0,,,,,,,True,
+Scale-Exp1,100,15,1,A,,CP-SAT,OPT,TIMEOUT,0.084983,300.0,0.0,300.084983,600.0,,,,,,,True,
+Scale-Exp1,100,15,2,A,,CP-SAT,OPT,TIMEOUT,0.085156,300.009582,0.0,300.094738,600.0,,,,,,,True,
+Scale-Exp1,100,15,3,A,,CP-SAT,OPT,TIMEOUT,0.087242,300.0,0.0,300.087242,600.0,,,,,,,True,
