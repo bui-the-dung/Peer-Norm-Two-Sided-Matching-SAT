@@ -73,17 +73,19 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 | $k = 15$ | 0.0103 | 0.0219 | 0.0650 | 0.2088 | **0.5657** | 0.6347 |
 | $k = 25$ | 0.0151 | 0.0391 | 0.1625 | 0.3996 | **1.0305** | **1.4960** |
 
-### 4. Optimization Boundary (`OPT`, $k = 15$, Timeout `300 s`)
+### 4. Optimization Boundary (`OPT`, $k = 15$, Timeout `300s`)
 
 | Solver | $N = 50$ | $N = 100$ | $N = 250$ | $N = 500$ | $N = 1000$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `MILP-HiGHS` | **10 / 10** (`0.43 s`) | **10 / 10** (`1.81 s`) | **10 / 10** (`6.54 s`) | **4 / 5** (`30.79 s`) | 0 / 5 (TO) |
-| `CP-SAT` | 2 / 10 (`300.03 s`) | 0 / 4<sup>1</sup> (TO) | — | — | — |
-| `RC2(A0 / A1 / A3 / A5)` | 0 / 10 (TO) | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> |
+| `MILP-HiGHS` | **10/10** (0.43s) | **10/10** (1.81s) | **10/10** (6.54s) | **4/5** (30.79s) | 0/5 (TO) |
+| `CP-SAT` | 2/10 (300.03s) | 0/4<sup>1</sup> (TO) | — | — | — |
+| `RC2 (A0/A1/A3/A5)` | 0/10 (TO) | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> |
 
-<sup>1</sup> *Stopped after 4 consecutive 300 s timeouts at $N = 100$ (`s=0..3`); both solved instances at $N = 50$ matched `MILP-HiGHS` objectives identically (`1221` and `1279`).*  
-<sup>2</sup> *Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N = 50$.*
+- <sup>1</sup> Stopped after 4 consecutive 300s timeouts at $N = 100$ (`s=0..3`); both solved instances at $N = 50$ matched `MILP-HiGHS` objectives identically (`1221` and `1279`).
+- <sup>2</sup> Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N = 50$.
+
 ---
+
 
 ## Observed Boundaries & Non-Claims
 
