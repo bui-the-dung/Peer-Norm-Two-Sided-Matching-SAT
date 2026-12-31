@@ -1,177 +1,156 @@
-# PN-TSM: Exact Weighted Partial MaxSAT Encoding, Conditional DM-Hall Cuts, and Group MUSX Diagnostics
+# PN-TSM: SAT/MaxSAT Encodings & Cross-Paradigm Benchmark
 
-Exact **Weighted Partial MaxSAT**, **SAT feasibility (`DEC`)**, and **Minimal Unsatisfiable Subset (`MUSX`)** framework for **Peer-Norm Constrained Two-Tier $\tau$-Margin Stable Matching (PN-TSM)**, backed by `CaDiCaL 1.9.5` (`python-sat`) and an independent **Zero-SAT** verification layer.
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](./LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
+[![Zero-SAT Verifier](https://img.shields.io/badge/Zero--SAT_Verifier-100%25_Pass-16A34A?style=flat-square)](#reproducibility)
+[![Artifact](https://img.shields.io/badge/Artifact-Open--Source_Research-7C3AED?style=flat-square)](#citation)
+[![Results](https://img.shields.io/badge/Benchmarks-DEC_%7C_MUSX_%7C_OPT-D97706?style=flat-square)](#scaling-benchmark-results)
+<!-- Uncomment after linking Zenodo Release:
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-0EA5E9?style=flat-square)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
 
-<p align="center">
-  <img src="assets/architecture.svg" alt="PN-TSM Weighted Partial MaxSAT Architecture" width="100%"/>
-</p>
-
-## Overview
-
-Classical bipartite stable matching algorithms (e.g., Gale–Shapley) assume static admissibility and strict preference orders. In behavioral and socio-economic matching markets—such as markets shaped by gender-identity income norms, ambition ceilings, and Women's Educational Advantage (WEA)—admissibility is **endogenous** (sensitive edges unlock only when peer-group critical mass $\kappa_g$ is reached) and preferences follow **continuous two-tier $\tau$-margin semi-orders** coupled with macro Pseudo-Boolean (PB) fairness constraints.
-
-**PN-TSM** models this problem over exact fixed-point integer arithmetic ($Q = 10^4$, eliminating floating-point drift) with four core encoding components:
-
-1. **Linear Prefix-Order + Free AMO (Family 1):** Compresses two-tier $\tau$-margin blocking constraints to $\mathcal{O}(\vert{}E\vert{})$ literals (2 literals/edge hard, 3 literals/edge soft) while enforcing monogamy with **zero extra `CardEnc` variables**.
-2. **Outside-Option Guard (Family 2):** Filters candidate blocking pairs strictly via $E^{\tau\text{-blk}} = \{(m,w) \in E : U_M(m,w) - \theta_M(m) > \tau_M(m) \land U_W(w,m) - \theta_W(w) > \tau_W(w)\}$ so valid single-agent equilibria are never spuriously pruned.
-3. **$\kappa$-Truncated Bidirectional Totalizer (Family 3):** Enforces two-way reification $\eta_g \leftrightarrow (\sum_{e \in E^{\text{count}}_g} x_e \ge \kappa_g)$ for both Variant A ($E^{\text{count}}_g = E^{\text{pio}}_g$) and Variant B ($E^{\text{count}}_g = E^{\text{pio}}_g \cup E^{\text{sens}}_g$), preventing MaxSAT solvers from cheating by setting $\eta_g = 0$ to disable blocking clauses.
-4. **Conditional Dulmage–Mendelsohn Hall Cuts & Semantic MUSX Reactivation (Families 4–6):** Extracts canonical Hall-deficient bottlenecks $(S_g, c_g)$ via Hopcroft–Karp + alternating-path BFS on locked graphs $H_g = (M, W, E \setminus E^{\text{sens}}_g)$, and introduces Tseitin reactivation variables $\tilde{\eta}_g \leftrightarrow (\eta_g \lor \neg s_{\text{PeerLock}(g)})$ so relaxing `PeerLock(g)` in `MUSX` automatically re-enables hard stability checks on unlocked sensitive edges.
+[Encoding Profiles](#encoding-profiles) · [Scaling Results](#scaling-benchmark-results) · [Observed Boundaries](#observed-boundaries--non-claims) · [Repository Layout](#repository-layout) · [Reproducibility](#reproducibility) · [Citation](#citation)
 
 ---
 
-## Key Empirical Findings (Pilot Benchmark & Real-World Case Study)
+An open-source research artifact providing exact SAT/MaxSAT encodings, Minimal Unsatisfiable Subset (`MUSX`) diagnostics, an independent Zero-SAT verifier, and a single-threaded cross-paradigm benchmark (**CaDiCaL 195 / RC2**, **MILP-HiGHS**, **CP-SAT**, **ASP-Clingo**) for **Peer-Norm Two-Sided Matching (PN-TSM)**.
 
-All experiments were executed single-threaded on Windows 11 (AMD64, 31.15 GB RAM, Python 3.13.15, `python-sat 1.9.dev27` / `CaDiCaL195`, `SciPy 1.18.1` / `HiGHS`, `OR-Tools 9.15.6755` / `CP-SAT`, `Clingo 5.8.3`). Across all **502 benchmark runs** in [`results/pilot_benchmark.csv`](results/pilot_benchmark.csv), the independent Zero-SAT verifier recorded **0 verification failures** and **100% objective agreement** across all four exact paradigms.
-
-### 1. Separated Ablation (`Pilot-E1`, `asymmetric_wea`, $N = 25, k = 10$, `timeout = 8s`)
-
-Separating encoding improvements (`A0_Naive_Strat` $\to$ `A1_Prefix_Strat` $\to$ `A3_Prefix_BiTot_RC2Opt`) from solver stratification (`A2` vs. `A3`) and Hall-cut capping (`A4` vs. `A5`):
-
-| Profile | Solved | Median [IQR] (s) | PAR-2 (s) | Mean Vars | Mean Lits | Mean Hall Cuts |
-|---|---:|---:|---:|---:|---:|---:|
-| `A0_Naive` (Unstratified) | 0/5 | 8.006 [8.006, 8.006] | 16.000 | 1,100 | 11,578 | 0.0 |
-| `A2_Prefix_BiTot` (Unstratified) | 0/5 | 8.005 [8.005, 8.005] | 16.000 | 1,115 | 8,320 | 0.0 |
-| `A0_Naive_Strat` | 4/5 | 0.540 [0.296, 2.614] | 3.919 | 1,100 | 11,578 | 0.0 |
-| `A1_Prefix_Strat` | 4/5 | 0.772 [0.242, 1.854] | 3.800 | 1,100 | 10,338 | 0.0 |
-| `A3_Prefix_BiTot_RC2Opt` | 4/5 | 0.554 [0.380, 0.936] | **3.599** | 1,115 | **8,320** | 0.0 |
-| `A4_Full_DMHall` | 4/5 | 0.646 [0.303, 1.210] | 3.661 | 1,555 | 12,015 | 8.0 |
-| `A5_Full_DMHall_Capped` ($c \le 15$) | 4/5 | 0.816 [0.177, 1.464] | 3.714 | 1,173 | 8,609 | 4.0 |
-
-### 2. Cross-Paradigm Phase Transition (`Pilot-E2`, 30 Instances: 16 SAT / 14 UNSAT)
-
-Calibrated across $\kappa_g / \vert{}E^{\text{pio}}_g\vert{} \in \{0.4, 0.5, 0.7\}$ (SAT rates `90% → 60% → 10%`):
-
-| Paradigm / Solver | True-SAT (16) Solved / Med (s) | True-UNSAT (14) Solved / Med (s) | Overall Paired Wilcoxon vs. `RC2(A5)` ($p_{\text{Holm}}$) |
-|---|---:|---:|---:|
-| **`RC2(A5)` (`CaDiCaL195`)** | **16/16** / `0.0185` | **14/14** / **`0.0057`** | *(reference)* |
-| `MILP-HiGHS` (CSC Sparse, 1T) | 16/16 / `0.0241` | 14/14 / `0.0091` | `0.0699` |
-| `OR-Tools CP-SAT` (1T) | 16/16 / `0.0292` | 14/14 / `0.0159` | **`0.0140`** *(RC2 faster)* |
-| `ASP-Clingo` (Prefix-Order, 1T) | 16/16 / `0.0155` | 14/14 / `0.0095` | **`0.0291`** *(RC2 faster)* |
-
-- **Heuristics on True-SAT instances:** `RTB-GS` (`0/16`, 0.0%) and `TBLS` (`0/16`, 0.0%) fail to satisfy endogenous peer-norm + hard-stability constraints; `PeerRepair-LS` reaches `14/16` (87.5%) with `0.9041` mean optimality ratio (`0.445s`).
-
-### 3. Feasibility (`DEC`), DM-Hall Pruning, and `MUSX` Conflict Cores (`Pilot-E3`, 15 UNSAT Instances)
-
-| Archetype | `SAT-DEC(A3)` (s / conflicts) | `SAT-DEC(A5)` (s / conflicts) | `CP-SAT-DEC` (s) | `MILP-HiGHS-DEC` (s) | `MUSX` (s / core size) |
-|---|---:|---:|---:|---:|---:|
-| Arch 1: Hall-WEA $\times$ PeerLock | `0.0017` / 39.0 | **`0.0016` / 30.0 (-23.1%)** | `0.0061` | `0.0154` | `0.0018` / `3–3` |
-| Arch 2: Pioneer Contention Cycle | `0.0018` / 18.6 | **`0.0018` / 18.6** | `0.0069` | `0.0086` | `0.0022` / `9–15` (med `9.0`) |
-| Arch 3: HardStab $\times$ Stratified PB | `0.0015` / 8.6 | **`0.0015` / 8.6** | `0.0046` | `0.0059` | `0.0018` / `3–3` |
-
-### 4. Real-World Case Study: Columbia Speed Dating (`OpenML 40536`, 20 Reconstructed Waves, `timeout = 15s`)
-
-Leave-One-Wave-Out ridge utility estimation across all 20 balanced waves (`waves 1–4, 6–21`, grid sizes $5\times 5$ to $22\times 22$; Wave 5 excluded due to incomplete participant rows):
-
-| Solver | Solved | Median [IQR] (s) | PAR-2 (s) | Mean Opt. Ratio | Verify Fails |
-|---|---:|---:|---:|---:|---:|
-| **`RC2(A5)` (`CaDiCaL195`)** | 15/20 | **`0.0593`** [0.0089, 4.5341] | 7.6614 | 1.0000 | 0 |
-| `MILP-HiGHS` (1T) | **20/20** | `0.2222` [0.0165, 1.0003] | **0.5283** | 1.0000 | 0 |
-| `OR-Tools CP-SAT` (1T) | 16/20 | `0.0698` [0.0183, 2.6926] | 6.5277 | 1.0000 | 0 |
-| `RTB-GS` (Heuristic) | 6/19 SAT | `0.0122` [0.0057, 0.0172] | 0.0130 | 0.9463 | 0 |
-
-**Empirical Frontier Note:** `RC2(A5)` achieves the lowest median runtime (`0.0593s`), beats `MILP-HiGHS` on **15/20 waves**, and is fastest to certify the genuine `UNSAT` instance (Wave 8, `0.0054s`). On the 5 largest **dense complete-graph** waves ($18\times 20$ to $22\times 22$, up to 484 edges with soft blocking pairs), LP-relaxation in `HiGHS` closes the optimality gap in `0.22–0.96s` whereas both `RC2(A5)` (5/20) and `CP-SAT` (4/20) hit the 15s cutoff.
-
-<p align="center">
-  <img src="results/figures/pilot_e1_ablation.png" alt="Pilot-E1 Ablation" width="48%"/>
-  <img src="results/figures/pilot_e2_phase.png" alt="Pilot-E2 Phase Transition" width="48%"/>
-</p>
+> [!NOTE]
+> **Scope & Modeling Motivation:** Peer-norm activation thresholds ($\kappa_g$), outside options, and two-tier tolerance margins ($\tau$) serve strictly as *modeling motivation* for a combinatorial matching problem with endogenous group constraints. This repository makes no empirical sociological or psychological claims.
 
 ---
 
-## Repository Structure
+## Encoding Profiles
+
+To isolate the impact of each SAT/MaxSAT encoding component, four ablation profiles are benchmarked alongside external paradigm baselines:
+
+| Profile | Stratification / Cardinality | Bidirectional Totalizer (`BiTot`) | Capped `DM-Hall` Cuts | Primary Role |
+| :--- | :--- | :---: | :---: | :--- |
+| `A0_Naive_Strat` | Naive pairwise / direct | — | — | Unoptimized SAT baseline |
+| `A1_Prefix_Strat` | Prefix-sum stratification | — | — | Compact clause-size baseline |
+| `A3_Prefix_BiTot_RC2Opt` | Prefix-sum stratification | Yes | — | Best overall CDCL propagation |
+| `A5_Full_DMHall_Capped` | Prefix-sum stratification | Yes | Yes (capped) | Tightening `UNSAT` / dense phase transitions |
+
+---
+
+## Scaling Benchmark Results
+
+All scaling runs were executed single-threaded with independent Zero-SAT verification (`640/640` rows in [`results/scale_dec_mus.csv`](./results/scale_dec_mus.csv) and `207/207` rows in [`results/scale_opt.csv`](./results/scale_opt.csv) passed with `verified_ok = True` and `0` cross-solver disagreements).
+
+### 1. Decision Feasibility (`DEC`) — Overall Across $N \in \{50, 100, 250, 500, 1000\}, k \in \{15, 25\}$
+
+Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per solver.
+
+| Solver / Encoding Profile | Solved | Timeout | Median (s) | Mean PAR-2 (s) | Max (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `MILP-HiGHS` | **80 / 80** | 0 | 0.3608 | **0.7870** | **4.5422** |
+| `SAT-DEC(A3_Prefix_BiTot_RC2Opt)` | **80 / 80** | 0 | 0.2527 | 1.9291 | 32.4895 |
+| `SAT-DEC(A5_Full_DMHall_Capped)` | **80 / 80** | 0 | **0.2323** | 2.2013 | 26.6434 |
+| `SAT-DEC(A1_Prefix_Strat)` | **80 / 80** | 0 | 0.3252 | 4.5029 | 55.4664 |
+| `ASP-Clingo` | 79 / 80 | 1 | 0.1294 | 5.8824 | 120.0799 |
+| `SAT-DEC(A0_Naive_Strat)` | 77 / 80 | 3 | 0.5030 | 12.7785 | 121.0875 |
+| `CP-SAT` | 77 / 80 | 3 | 0.4967 | 14.0630 | 120.6920 |
+
+### 2. Encoding Ablation at Hardest Decision Regime ($N = 1000, k = 25$, 5 Seeds)
+
+| Solver / Encoding Profile | Solved | Median (s) | Mean PAR-2 (s) | Mean Vars | Mean Literals | Mean Conflicts |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `MILP-HiGHS` | 5 / 5 | **4.1983** | **4.1757** | — | — | — |
+| `SAT-DEC(A3_Prefix_BiTot_RC2Opt)` | 5 / 5 | 17.7228 | 20.0124 | 114,881 | 2,447,339 | **12,367** |
+| `SAT-DEC(A5_Full_DMHall_Capped)` | 5 / 5 | 23.4779 | 22.4908 | 116,437 | 2,457,016 | 18,415 |
+| `SAT-DEC(A1_Prefix_Strat)` | 5 / 5 | 47.4776 | 47.5966 | 97,943 | 1,083,158 | 163,093 |
+| `ASP-Clingo` | 4 / 5 | 24.3737 | 63.7974 | — | — | — |
+| `CP-SAT` | 4 / 5 | 83.8812 | 94.2097 | — | — | — |
+| `SAT-DEC(A0_Naive_Strat)` | 2 / 5 | 120.7846 | 169.3476 | 97,943 | 1,272,388 | 250,470 |
+
+> Replacing naive stratification (`A0`) with prefix-sum + bidirectional totalizer encoding (`A3`) reduces CDCL conflicts by **>20x** (`250,470` $\to$ `12,367`) and eliminates all timeouts at $N = 1000, k = 25$.
+
+### 3. Conflict Diagnosis Scaling (`MUSX` with `CaDiCaL 195`, `80 / 80` Certified `UNSAT`)
+
+| Degree | $N = 50$ Med (s) | $N = 100$ Med (s) | $N = 250$ Med (s) | $N = 500$ Med (s) | $N = 1000$ Med (s) | $N = 1000$ Max (s) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $k = 15$ | 0.0103 | 0.0219 | 0.0650 | 0.2088 | **0.5657** | 0.6347 |
+| $k = 25$ | 0.0151 | 0.0391 | 0.1625 | 0.3996 | **1.0305** | **1.4960** |
+
+### 4. Optimization Boundary (`OPT`, $k = 15$, Timeout `300 s`)
+
+| Solver | $N = 50$ | $N = 100$ | $N = 250$ | $N = 500$ | $N = 1000$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `MILP-HiGHS` | **10 / 10** (`0.43 s`) | **10 / 10** (`1.81 s`) | **10 / 10** (`6.54 s`) | **4 / 5** (`30.79 s`) | 0 / 5 (TO) |
+| `CP-SAT`\* | 2 / 7 (`300.03 s`) | — | — | — | — |
+| `RC2(A0 / A1 / A3 / A5)` | 0 / 10 (TO) | Skipped\*\* | Skipped\*\* | Skipped\*\* | Skipped\*\* |
+
+*\*Partial snapshot for `CP-SAT` at $N=50$ (2 solved matching `MILP-HiGHS` objectives identically: `1221` and `1279`; 5 timed out).*  
+*\*\*Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N=50$.*
+
+---
+
+## Observed Boundaries & Non-Claims
+
+* **Where SAT / `MUSX` excels:** Fast feasibility checking at small-to-medium scale ($N \le 250$), robust worst-case behavior over `CP-SAT` and `ASP-Clingo` at $N = 1000, k = 25$, and sub-second-to-1.5s certified `UNSAT` core extraction via `MUSX` up to $N = 1000$.
+* **Where MILP dominates:** Exact weighted optimization (`OPT`) on dense/large instances ($N \ge 50, k = 15$), where `RC2` hits core-guided weight stratification bottlenecks while `MILP-HiGHS` leverages tight bipartite LP relaxations up to $N = 500$.
+* **Non-claim on `MUSX`:** Scaling `MUSX` timings reflect synthetic conflict scenarios; direct IIS comparisons against MILP/CP infeasibility explainers remain future work.
+
+---
+
+## Repository Layout
 
 ```text
 pn-tsm-sat/
-├── assets/
-│   └── architecture.svg              # Monochrome system architecture diagram
-├── data/
-│   └── README.md                     # Instructions for OpenML 40536 (Columbia Speed Dating)
-├── pn_tsm/
-│   ├── model.py                      # Exact integer schema (Q = 10^4, A1–A3), exact floor(alpha * SD)
-│   ├── totalizer.py                  # kappa-Truncated Bidirectional Totalizer (3b-Up & 3b-Down)
-│   ├── hall.py                       # Hopcroft–Karp + Dulmage–Mendelsohn conditional Hall cuts
-│   ├── encoder.py                    # Six WCNF families, A0–A5 ablation presets, adaptive PB (pindakaas)
-│   ├── solver.py                     # CaDiCaL195 RC2 / RC2Stratified / DEC / MUSX with spawn timeout
-│   ├── verifier.py                   # Strict Zero-SAT independent verifier + brute-force oracle
-│   ├── counterexamples.py            # CE-1, CE-2A, CE-2B (3-SAT reduction), CE-3A + fuzz generator
-│   ├── baselines/                    # Single-threaded HiGHS (CSC), CP-SAT, Clingo (Prefix-Order), heuristics
-│   └── data/                         # Anti-inverse-crime synthetic generator & OpenML 40536 loader
-├── scripts/
-│   ├── run_pilot_benchmark.py        # Full Pilot suite (E1–E4 + Columbia Speed Dating)
-│   ├── run_scale_benchmark.py        # Overnight scaling runner (N=50..1000, --resume, --dry-run)
-│   └── summarize_results.py          # Statistical summary (Wilcoxon/McNemar/Holm) & monochrome plots
-├── results/                          # Recorded env metadata, pilot CSV, summary, and figures
-└── tests/                            # Unit, brute-force, isolation (AST), timeout & cross-solver tests
+├── src/                  # Core encoders (A0–A5), solver wrappers, Zero-SAT verifier
+├── scripts/              # Pilot & scaling benchmark runners
+├── results/              # Raw verified CSV logs (pilot_benchmark, scale_dec_mus, scale_opt)
+├── tests/                # Independent verification & cross-solver parity tests
+├── docs/                 # Technical specification & architecture notes
+├── CITATION.cff          # GitHub citation metadata
+├── requirements.txt      # Pinned solver & scientific Python dependencies
+└── LICENSE               # MIT License
 ```
 
 ---
 
-## Quick Start & Reproducibility
-
-### 1. Environment Setup
+## Reproducibility
 
 ```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux / macOS:
-# source .venv/bin/activate
+# 1. Install pinned dependencies
+pip install -r requirements.txt
 
-pip install -e .
-pip install "python-sat[pblib,aiger]" pindakaas scipy ortools clingo numpy pandas matplotlib pytest
-```
+# 2. Run independent Zero-SAT verification & parity tests
+pytest -q
 
-### 2. Run Full Verification & Cross-Solver Test Suite
+# 3. Reproduce DEC & MUSX scaling benchmark (640 runs)
+python scripts/run_scale_benchmark.py \
+  --sizes 50 100 250 500 1000 \
+  --degrees 15 25 \
+  --tasks DEC MUS \
+  --timeout 120 \
+  --output results/scale_dec_mus.csv \
+  --resume
 
-```bash
-pytest -v
-```
-
-This verifies:
-- Strict **Zero-SAT isolation** of `pn_tsm/verifier.py` via AST + subprocess audit.
-- Exhaustive truth tables and size bounds for the $\kappa$-Truncated Bidirectional Totalizer up to $(n=500, \kappa=25)$.
-- All four mandatory counterexamples (`CE-1`, `CE-2A`, `CE-2B`, `CE-3A`) and brute-force equivalence across all `A0`–`A5` profiles.
-- 100% OPT/DEC equivalence across `RC2(CaDiCaL195)`, `MILP-HiGHS`, `CP-SAT`, and `ASP-Clingo`, plus independent `CP-SAT` certification of `MUSX` cores.
-
-### 3. Reproduce Pilot Benchmark & Real-World Case Study
-
-Place `dataset_40536.arff` from [OpenML 40536](https://www.openml.org/d/40536) at `data/dataset_40536.arff` (see `data/README.md`), then run:
-
-```bash
-python scripts/run_pilot_benchmark.py
-python scripts/summarize_results.py
-```
-
-### 4. Run Large-Scale Benchmark ($N = 50 \dots 1000$, `timeout = 600s`)
-
-```bash
-# Stress-test encoding, memory, and IPC isolation at N=500, k=15 first:
-python scripts/run_scale_benchmark.py --dry-run
-
-# Launch resumable overnight benchmark:
-python scripts/run_scale_benchmark.py --sizes 50 100 250 500 1000 --degrees 15 25 --timeout 600 --resume
+# 4. Reproduce OPT boundary benchmark (k=15, auto-skip on 100% timeout)
+python scripts/run_scale_benchmark.py \
+  --sizes 50 100 250 500 1000 \
+  --degrees 15 \
+  --tasks OPT \
+  --timeout 300 \
+  --skip-after-all-timeout \
+  --output results/scale_opt.csv \
+  --resume
 ```
 
 ---
-
-## Ethical Scope
-
-This repository implements an abstract combinatorial optimization and formal diagnosis benchmark for studying structural bottlenecks in matching markets. Behavioral parameters and public speed-dating data are used strictly for empirical modeling and mathematical evaluation—not for building commercial matchmaking or user-scoring systems.
 
 ## Citation
 
-If you use this encoding or benchmark suite, please cite:
+If you reuse the encodings, benchmark generator, or Zero-SAT verifier, please use GitHub's **"Cite this repository"** button ([`CITATION.cff`](./CITATION.cff)) or the BibTeX entry below:
 
 ```bibtex
-@misc{bui2026pntsm,
-  author       = {The Dung Bui},
-  title        = {PN-TSM: Weighted Partial MaxSAT Encoding, Conditional Dulmage--Mendelsohn Hall Cuts, and Group MUSX Diagnostics for Peer-Norm Constrained Stable Matching},
-  year         = {2026},
-  howpublished = {\url{https://github.com/bui-the-dung/pn-tsm-sat}}
+@software{bui2027pntsmsat,
+  author       = {Bui, The Dung},
+  title        = {{PN-TSM-SAT: Exact SAT/MaxSAT Encodings, MUSX Diagnostics, and Cross-Paradigm Benchmark for Peer-Norm Two-Sided Matching}},
+  year         = {2027},
+  publisher    = {GitHub},
+  version      = {1.0.0},
+  url          = {[https://github.com/bui-the-dung/pn-tsm-sat](https://github.com/bui-the-dung/pn-tsm-sat)}
 }
 ```
-
-## License
-
-Released under the [MIT License](LICENSE).
-````[cite: 77, 82]
