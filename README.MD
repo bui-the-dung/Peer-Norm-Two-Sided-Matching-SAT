@@ -78,11 +78,11 @@ Timeout: `120 s` per instance (`PAR-2 = 240 s` on timeout), `80` instances per s
 | Solver | $N = 50$ | $N = 100$ | $N = 250$ | $N = 500$ | $N = 1000$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `MILP-HiGHS` | **10/10** (0.43s) | **10/10** (1.81s) | **10/10** (6.54s) | **4/5** (30.79s) | 0/5 (TO) |
-| `CP-SAT` | 2/10 (300.03s) | 0/4<sup>1</sup> (TO) | — | — | — |
-| `RC2 (A0/A1/A3/A5)` | 0/10 (TO) | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> | Skipped<sup>2</sup> |
+| `CP-SAT` | 2/10 (300.03s) | 0/4 (TO) [1] | — | — | — |
+| `RC2 (A0/A1/A3/A5)` | 0/10 (TO) | Skipped [2] | Skipped [2] | Skipped [2] | Skipped [2] |
 
-- <sup>1</sup> Stopped after 4 consecutive 300s timeouts at $N = 100$ (`s=0..3`); both solved instances at $N = 50$ matched `MILP-HiGHS` objectives identically (`1221` and `1279`).
-- <sup>2</sup> Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N = 50$.
+- **[1]** Stopped after 4 consecutive 300s timeouts at $N = 100$ (`s=0..3`); both solved instances at $N = 50$ matched `MILP-HiGHS` objectives identically (`1221` and `1279`).
+- **[2]** Automatically skipped via `--skip-after-all-timeout` after 100% timeout at $N = 50$.
 
 ---
 
